@@ -21,7 +21,7 @@ app = FastAPI(
 # 2. Load trained model
 # -----------------------------------
 
-MODEL_PATH = "models/random_forest_balanced.pkl"
+MODEL_PATH = "models/random_forest_small.pkl"
 MAPPING_PATH = "outputs/category_mappings.json"
 
 if not os.path.exists(MODEL_PATH):
