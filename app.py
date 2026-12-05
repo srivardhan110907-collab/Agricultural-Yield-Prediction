@@ -1,10 +1,10 @@
-﻿
-import pandas as pd
+﻿import pandas as pd
 import joblib
 import json
 import os
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 # -----------------------------------
@@ -15,6 +15,16 @@ app = FastAPI(
     title="Agricultural Yield Prediction API",
     description="Predict crop yield using a trained Random Forest model.",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
 )
 
 # -----------------------------------
