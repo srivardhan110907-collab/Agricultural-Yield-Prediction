@@ -1,11 +1,14 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agricultural Yield Prediction</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js" defer></script>
 </head>
 
@@ -20,52 +23,102 @@
 
     <!-- HOME PAGE -->
     <section id="welcomeSection">
+
         <h2>Welcome!</h2>
         <p>Predict crop yield using Machine Learning.</p>
 
         <h2>Choose Your User Type</h2>
 
-        <div>
-            <h3>👨‍🌾 Farmer</h3>
-            <p>Predict crop yield and support better farming decisions.</p>
-            <button onclick="selectUser('farmer')">
-                Continue as Farmer
-            </button>
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h3>👨‍🌾 Farmer</h3>
+                <p>Predict crop yield and support better farming decisions.</p>
+
+                <button onclick="selectUser('farmer')">
+                    Continue as Farmer
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🎓 Student / Researcher</h3>
+                <p>Explore crop yield predictions and agricultural insights.</p>
+
+                <button onclick="selectUser('student')">
+                    Continue as Student
+                </button>
+            </div>
+
         </div>
 
-        <div>
-            <h3>🎓 Student / Researcher</h3>
-            <p>Explore crop yield predictions and agricultural insights.</p>
-            <button onclick="selectUser('student')">
-                Continue as Student
-            </button>
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>822,399</h3>
+                <p>Dataset Records</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>244</h3>
+                <p>Agricultural Areas</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>169</h3>
+                <p>Crop Categories</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>64</h3>
+                <p>Years of Data</p>
+            </div>
+
         </div>
+
     </section>
+
 
     <!-- FARMER PAGE -->
     <section id="predictionSection" style="display:none;">
 
         <h2 id="userHeading">Farmer - Crop Yield Prediction</h2>
 
+        <p>
+            Enter the agricultural details below to estimate
+            crop yield using the trained Random Forest model.
+        </p>
+
         <form id="predictionForm">
 
-            <label>Country / Area:</label>
+            <label for="area">Country / Area:</label>
             <select id="area" required>
                 <option value="">Select Area</option>
             </select>
 
-            <label>Crop:</label>
+            <label for="crop">Crop:</label>
             <select id="crop" required>
                 <option value="">Select Crop</option>
             </select>
 
-            <label>Year:</label>
-            <input type="number" id="year"
-                   min="1961" max="2024" value="2020" required>
+            <label for="year">Year:</label>
+            <input
+                type="number"
+                id="year"
+                min="1961"
+                max="2024"
+                value="2020"
+                required
+            >
 
-            <label>Harvested Area (hectares):</label>
-            <input type="number" id="areaHarvested"
-                   min="0.01" step="any" required>
+            <label for="areaHarvested">Harvested Area (hectares):</label>
+            <input
+                type="number"
+                id="areaHarvested"
+                min="0.01"
+                step="any"
+                placeholder="Enter harvested area"
+                required
+            >
 
             <button type="submit">Predict Crop Yield</button>
 
@@ -73,50 +126,172 @@
 
         <h3 id="result"></h3>
 
-        <button onclick="location.reload()">Back to Home</button>
+        <button onclick="location.reload()">
+            Back to Home
+        </button>
+
     </section>
+
 
     <!-- STUDENT / RESEARCHER DASHBOARD -->
     <section id="studentSection" style="display:none;">
 
         <h2>Student / Researcher Dashboard</h2>
-        <p>Explore agricultural productivity and machine learning insights.</p>
+
+        <p>
+            Explore agricultural productivity, historical crop trends,
+            regional information and machine learning insights.
+        </p>
+
+
+        <!-- DATASET STATISTICS -->
+        <h3>Dataset Overview</h3>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>822,399</h3>
+                <p>Dataset Records</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>244</h3>
+                <p>Agricultural Areas</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>169</h3>
+                <p>Crop Categories</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>64</h3>
+                <p>Years of Data</p>
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD FEATURES -->
+        <h3>Dashboard Features</h3>
 
         <div class="dashboard-grid">
 
             <div class="dashboard-card">
                 <h3>🌱 Crop Productivity</h3>
-                <p>Explore crop-wise yield patterns and productivity.</p>
+                <p>
+                    Explore crop-wise yield patterns and productivity.
+                </p>
             </div>
 
             <div class="dashboard-card">
                 <h3>📍 Regional Analysis</h3>
-                <p>Compare agricultural productivity across different areas.</p>
+                <p>
+                    Compare agricultural productivity across different areas.
+                </p>
             </div>
 
             <div class="dashboard-card">
                 <h3>📈 Year-wise Trends</h3>
-                <p>Study how crop yield changes over time.</p>
+                <p>
+                    Study how crop yield changes over time.
+                </p>
             </div>
 
             <div class="dashboard-card">
                 <h3>🤖 Model Performance</h3>
-                <p>Understand the performance of the Random Forest model.</p>
+                <p>
+                    Understand the performance of the Random Forest model.
+                </p>
             </div>
 
         </div>
 
-        <h3>Crop Yield Trend Analysis</h3>
-        <div class="chart-placeholder" id="trendChart">
-            Year-wise crop yield chart will appear here.
+
+        <!-- CROP TREND CHART -->
+        <h3>📈 Crop Yield Trend Analysis</h3>
+
+        <div class="chart-container">
+
+            <div class="chart-controls">
+
+                <label for="trendCrop">Select Crop:</label>
+
+                <select id="trendCrop">
+                    <option value="Rice">Rice</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Potatoes">Potatoes</option>
+                    <option value="Maize (corn)">Maize</option>
+                    <option value="Soya beans">Soya Beans</option>
+                </select>
+
+            </div>
+
+            <canvas id="trendChart"></canvas>
+
         </div>
 
-        <h3>Crop Comparison</h3>
-        <div class="chart-placeholder" id="cropChart">
-            Crop comparison chart will appear here.
+
+        <!-- CROP COMPARISON CHART -->
+        <h3>🌾 Crop Comparison (2024)</h3>
+
+        <div class="chart-container">
+
+            <canvas id="cropChart"></canvas>
+
         </div>
 
-        <h3>Model Evaluation</h3>
+
+        <!-- DATASET INFORMATION -->
+        <h3>📚 About This Agricultural Dataset</h3>
+
+        <div class="data-info-panel">
+
+            <h3>Dataset Information</h3>
+
+            <p>
+                This project uses historical agricultural data
+                obtained from the FAOSTAT agricultural database.
+            </p>
+
+            <p>
+                The dataset contains agricultural information
+                covering 1961 to 2024, including different
+                countries, regions and crop categories.
+            </p>
+
+            <p>
+                <strong>Dataset Records:</strong> 822,399
+            </p>
+
+            <p>
+                <strong>Agricultural Areas:</strong> 244
+            </p>
+
+            <p>
+                <strong>Crop Categories:</strong> 169
+            </p>
+
+            <p>
+                <strong>Measurement Unit:</strong> Kilograms per hectare (kg/ha)
+            </p>
+
+            <p>
+                <strong>Displayed Crops:</strong>
+                Rice, Wheat, Potatoes, Maize and Soya beans.
+            </p>
+
+            <p>
+                The charts display World-level historical yield
+                trends for the selected crops.
+            </p>
+
+        </div>
+
+
+        <!-- MODEL EVALUATION -->
+        <h3>🤖 Model Evaluation</h3>
+
         <div class="dashboard-grid">
 
             <div class="dashboard-card">
@@ -141,15 +316,75 @@
 
         </div>
 
-        <button onclick="location.reload()">Back to Home</button>
+
+        <!-- MODEL EXPLANATION -->
+        <h3>Understanding Model Performance</h3>
+
+        <div class="data-info-panel">
+
+            <p>
+                <strong>Random Forest Regression:</strong>
+                An ensemble machine learning algorithm that combines
+                multiple decision trees to make predictions.
+            </p>
+
+            <p>
+                <strong>R² Score:</strong>
+                Measures how well the model explains variation
+                in the target variable.
+            </p>
+
+            <p>
+                <strong>MAE:</strong>
+                Mean Absolute Error measures the average absolute
+                difference between actual and predicted values.
+            </p>
+
+            <p>
+                <strong>RMSE:</strong>
+                Root Mean Squared Error measures prediction error
+                while giving greater weight to larger errors.
+            </p>
+
+        </div>
+
+
+        <button onclick="location.reload()">
+            Back to Home
+        </button>
 
     </section>
 
 </main>
 
+
+<!-- FOOTER -->
 <footer>
     <p>© 2026 Agricultural Yield Prediction Project</p>
+    <p>Powered by Machine Learning and Agricultural Data Analysis</p>
 </footer>
 
 </body>
 </html>
+```
+
+.data-info-panel {
+    background: #ffffff;
+    border: 1px solid #dce8df;
+    border-left: 5px solid #174c35;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 20px 0 30px;
+    box-shadow: 0 6px 18px rgba(23, 76, 53, 0.08);
+}
+
+.data-info-panel h3 {
+    color: #174c35;
+    margin-bottom: 14px;
+}
+
+.data-info-panel p {
+    color: #53645a;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
