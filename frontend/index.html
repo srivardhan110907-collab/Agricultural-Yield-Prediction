@@ -1,0 +1,84 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Yield Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>🌾 Agricultural Yield Prediction</h1>
+    <p>Smart Farming Through Machine Learning</p>
+</header>
+
+<main>
+
+    <section id="welcomeSection">
+        <h2>Welcome!</h2>
+        <p>Predict crop yield using Machine Learning.</p>
+
+        <h2>Choose Your User Type</h2>
+
+        <div>
+            <h3>👨‍🌾 Farmer</h3>
+            <p>Predict crop yield and support better farming decisions.</p>
+            <button onclick="selectUser('farmer')">
+                Continue as Farmer
+            </button>
+        </div>
+
+        <div>
+            <h3>🎓 Student / Researcher</h3>
+            <p>Explore crop yield predictions and agricultural insights.</p>
+            <button onclick="selectUser('student')">
+                Continue as Student
+            </button>
+        </div>
+    </section>
+
+    <section id="predictionSection" style="display:none;">
+        <h2 id="userHeading">Crop Yield Prediction</h2>
+
+        <form id="predictionForm">
+
+            <label>Country / Area:</label>
+            <select id="area" required>
+                <option value="">Select Area</option>
+            </select>
+
+            <label>Crop:</label>
+            <select id="crop" required>
+                <option value="">Select Crop</option>
+            </select>
+
+            <label>Year:</label>
+            <input type="number" id="year"
+                   min="1961" max="2024" value="2020" required>
+
+            <label>Harvested Area (hectares):</label>
+            <input type="number" id="areaHarvested"
+                   min="0.01" step="any" required>
+
+            <button type="submit">Predict Crop Yield</button>
+
+        </form>
+
+        <h3 id="result"></h3>
+
+        <button onclick="location.reload()">Back to Home</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Agricultural Yield Prediction Project</p>
+</footer>
+
+</body>
+</html>
