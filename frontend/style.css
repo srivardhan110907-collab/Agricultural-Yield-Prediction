@@ -533,3 +533,42 @@ footer p {
         gap: 12px;
     }
 }
+
+/* =========================================
+   DATASET INFORMATION PANEL
+========================================= */
+
+.data-info-panel {
+    background: #ffffff;
+    border: 1px solid #dce8df;
+    border-left: 5px solid #174c35;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 20px 0 30px;
+    box-shadow: 0 6px 18px rgba(23, 76, 53, 0.08);
+}
+
+.data-info-panel h3 {
+    color: #174c35;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.data-info-panel p {
+    color: #53645a;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.data-info-panel strong {
+    color: #174c35;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .data-info-panel {
+        padding: 16px;
+        margin: 15px 0 25px;
+    }
+}
